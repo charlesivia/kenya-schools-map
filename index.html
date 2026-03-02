@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenya Schools Map — Interactive Visualization</title>
+  <meta name="description" content="Interactive map visualization of all schools in Kenya, filterable by county, level, and status.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🏫</span>
+        <h1>Kenya Schools</h1>
+      </div>
+      <button id="sidebar-close" class="sidebar-close" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">—</span>
+        <span class="stat-label">Schools Shown</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-counties">—</span>
+        <span class="stat-label">Counties</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-primary">—</span>
+        <span class="stat-label">Primary</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-secondary">—</span>
+        <span class="stat-label">Secondary</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="control-group">
+      <label for="search-input">Search School</label>
+      <input type="text" id="search-input" placeholder="Type a school name…" autocomplete="off">
+    </div>
+
+    <!-- Filters -->
+    <div class="control-group">
+      <label for="filter-county">County</label>
+      <select id="filter-county">
+        <option value="">All Counties</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="filter-level">Level</label>
+      <select id="filter-level">
+        <option value="">All Levels</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="filter-status">Status</label>
+      <select id="filter-status">
+        <option value="">All Statuses</option>
+      </select>
+    </div>
+
+    <button id="reset-filters" class="btn-reset">Reset Filters</button>
+
+    <!-- Legend -->
+    <div class="legend">
+      <h3>Legend</h3>
+      <div class="legend-item"><span class="legend-dot primary"></span> Primary</div>
+      <div class="legend-item"><span class="legend-dot secondary"></span> Secondary</div>
+      <div class="legend-item"><span class="legend-dot other"></span> Other</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Data: Ministry of Education, 2016</p>
+    </div>
+  </aside>
+
+  <!-- Mobile toggle -->
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Open sidebar">☰</button>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Loading schools data…</p>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- MarkerCluster JS -->
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
